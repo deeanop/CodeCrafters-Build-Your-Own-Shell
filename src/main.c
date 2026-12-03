@@ -12,7 +12,7 @@ int main(int argc, char *argv[])
     printf("$ ");
 
     // handle invalid commands
-    char command[20];
+    char command[50];
     fgets(command, sizeof(command), stdin);
     command[strcspn(command, "\n")] = '\0';
     printf("%s: command not found\n", command);
