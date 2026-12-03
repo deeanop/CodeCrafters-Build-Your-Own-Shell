@@ -2,6 +2,21 @@
 #include <stdlib.h>
 #include <string.h>
 
+int isCommand(char *word)
+{
+  int ok = 0;
+  char commands[][20] = {"exit", "echo", "type"};
+  for (int i = 0; i < 20; i++)
+  {
+    if (strcmp(word, commands[i]) == 0)
+    {
+      ok = 1;
+      break;
+    }
+  }
+  return ok;
+}
+
 int main(int argc, char *argv[])
 {
   setbuf(stdout, NULL);
@@ -20,11 +35,23 @@ int main(int argc, char *argv[])
     // implement exit
     if (strcmp(command, "exit") == 0)
       break;
-    // implement echo
-    else if (strncmp(command, "echo", 4) == 0)
-      printf("%s\n", command + 4);
     else
-      printf("%s: command not found\n", command);
+    {
+      // implement echo
+      if (strncmp(command, "echo ", 5) == 0)
+        printf("%s\n", command + 5);
+      else
+      {
+        // implement type
+        if (strncmp(command, "type ", 5) == 0)
+          if (isCommand(command + 5))
+            printf("%s is a shell builtin\n", command + 5);
+          else
+            printf("%s: not found\n", command + 5);
+        else
+          printf("%s: command not found\n", command);
+      }
+    }
   }
   return 0;
 }
