@@ -6,9 +6,10 @@ int main(int argc, char *argv[])
 {
   setbuf(stdout, NULL);
 
-  // print a prompt
+  // implement a REPL
   while (1)
   {
+    //print a prompt
     printf("$ ");
 
     // handle invalid commands
