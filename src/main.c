@@ -17,11 +17,14 @@ int main(int argc, char *argv[])
     fgets(command, sizeof(command), stdin);
     command[strcspn(command, "\n")] = '\0';
 
-    // exit possibility
-    if (strcmp(command, "exit") != 0)
-      printf("%s: command not found\n", command);
-    else
+    // implement exit
+    if (strcmp(command, "exit") == 0)
       break;
+    // implement echo
+    else if (strncmp(command, "echo", 4) == 0)
+      printf("%s\n", command + 4);
+    else
+      printf("%s: command not found\n", command);
   }
   return 0;
 }
