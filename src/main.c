@@ -7,15 +7,16 @@ int main(int argc, char *argv[])
   setbuf(stdout, NULL);
 
   // print a prompt
-  printf("$");
+  while (1)
+  {
+    printf("$ ");
 
-  // handle invalid commands
-  char *command = NULL;
-  command = (char *)malloc(20 * sizeof(char));
-  fgets(command, sizeof(command), stdout);
-  command[strcspn(command, "\n")] = '\0';
-  printf("%s: command not found\n", command);
-  free(command);
+    // handle invalid commands
+    char command[20];
+    fgets(command, sizeof(command), stdin);
+    command[strcspn(command, "\n")] = '\0';
+    printf("%s: command not found\n", command);
+    free(command);
 
-  return 0;
-}
+    return 0;
+  }
