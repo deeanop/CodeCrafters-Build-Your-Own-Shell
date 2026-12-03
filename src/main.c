@@ -7,7 +7,7 @@ int main(int argc, char *argv[])
   setbuf(stdout, NULL);
 
   // print a prompt
-  printf("$ ");
+  printf("$");
 
   // handle invalid commands
   char *command = NULL;
