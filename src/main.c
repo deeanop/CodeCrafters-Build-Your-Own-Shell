@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 int isCommand(char *word)
 {
@@ -15,6 +16,21 @@ int isCommand(char *word)
     }
   }
   return ok;
+}
+
+void find_executable(char *command)
+{
+  char *env_path = getenv("PATH");
+  char *save_env_path = strdup(env_path);
+  char *dir = strtok(env_path, ":");
+  while (dir != NULL)
+  {
+    char full_path[1024];
+    snprintf(full_path, sizeof(full_path), "%s/%s", dir, command);
+    if (access(full_path, X_OK))
+      printf("%s is %s\n", command, full_path);
+    dir = strtok(NULL, ":");
+  }
 }
 
 int main(int argc, char *argv[])
@@ -47,7 +63,7 @@ int main(int argc, char *argv[])
           if (isCommand(command + 5))
             printf("%s is a shell builtin\n", command + 5);
           else
-            printf("%s: not found\n", command + 5);
+            find_executable(command + 5);
         else
           printf("%s: command not found\n", command);
       }
